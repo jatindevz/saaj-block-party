@@ -51,3 +51,11 @@ yarn-error.log*
 *.pfx
 *.sqlite*
 *.log
+
+# Local publisher state, in case the recovery copy is run in place
+/ops/sites/site/
+/ops/sites/project-id
+/ops/sites/published.json
+/ops/sites/candidate.json
+/ops/sites/release.tar.gz
+__pycache__/

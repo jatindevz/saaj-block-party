@@ -46,5 +46,5 @@ This runs TypeScript checks, the unit suite and the production build. With the d
 
 - Edit [items.json](src/domain/items.json) for prices, measurements and stock. Clothing stock follows the size order in that file. Edit [catalog.ts](src/domain/catalog.ts) for pairings, search terms and display order.
 - [Architecture](docs/architecture.md) explains the 3D renderer, Quick Add and data flow. [Image notes](docs/assets) describe the catalog and model assets.
-- Local development needs no hosting credentials. The live site is managed separately. Pushing a commit to GitHub does not deploy it.
+- Local development needs no hosting credentials. Push to `main` to start [Storefront release](https://github.com/jatindevz/saaj-block-party/actions/workflows/storefront.yml). After the checks pass, a local Codex task publishes the current revision to the existing site. See the [release guide](docs/releases.md) for timing, recovery and verification.
 - The optional Sites manifest is shown in [.openai/hosting.example.json](.openai/hosting.example.json). Keep the actual `.openai/hosting.json`, local database and credentials outside Git. A hosted deployment needs the D1 binding `DB` and a trusted identity provider. The local sign-in helper is for development only.
