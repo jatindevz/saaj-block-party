@@ -1,32 +1,50 @@
 # Saaj · Block Party
 
-The homepage opens with the original three interactive scenes. Shoppers can scroll, drag the garment, pause motion or jump straight to the catalog from the header. The plus buttons follow each piece. Hover or focus for the price, then tap or press Enter to choose a kurti size or add a pair of earrings. Closing Quick add keeps the current scene in place. Shop the Look connects each outfit to the bag. Product pages open the selected piece directly in the 3D viewer.
+[Open the 3D storefront](https://saaj-block-party.shivam-3127.chatgpt.site/) · [Shop the Look](https://saaj-block-party.shivam-3127.chatgpt.site/shop-the-look) · [Architecture](docs/architecture.md)
 
-## Local setup
+Saaj is an interactive storefront for kurtis and earrings. Drag a piece to turn it, scroll between scenes, or select a **+** to see the price and add it to the bag. The same catalog powers the 3D experience, product listings and checkout.
 
-Use Node 24 and npm. The project uses Vinext, React and a Cloudflare Worker with D1. Run these commands from the source directory on a clean checkout.
+**Demo store.** The nine products use sample prices, sizes and stock. Styling photos are AI-generated. Checkout creates a demo order without collecting payment or arranging delivery.
 
-    npm ci
-    npm run build
-    node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_store.sql
-    npm run dev
+## Run locally
 
-Open [Saaj locally](http://127.0.0.1:5173/). The local sign-in helper provides a test shopper. Run the smoke tests against that local development server in a second terminal.
+Use Node.js 24 and npm. The project uses React, TypeScript, Vinext, Three.js and a Cloudflare Worker with D1.
 
-    node scripts/check-store.mjs
+```sh
+git clone https://github.com/jatindevz/saaj-block-party.git
+cd saaj-block-party
+npm ci
+npm run build
+npm run db:local
+npm run dev
+```
 
-The tests create and cancel a local sample order. Hosted identity comes from Sites. Keep the development sign-in plugin limited to local preview.
+Open [localhost on port 5173](http://127.0.0.1:5173/). The build generates the local Worker configuration that the database command uses. Use the development server for the test shopper sign-in. Subsequent sessions only need `npm run dev` unless the configuration or schema changes.
 
-## Where to edit
+## Project structure
 
-- The original animation, poses, lights and geometry live in public/main.js and public/studio.js. The scene markup and styles live in lib/legacy/scene.html and app/scene.css.
-- Catalog entries, INR prices, sample measurements and stock come from lib/items.json. The size arrays run from XS through XXL. Descriptions, display order, pairings and sample delivery rates live in lib/store.ts.
-- Shop the Look uses lib/legacy/shop-the-look.html and public/look.js. Its static photos and matching portraits use anchors in public/model.js.
-- Storefront, browsing, checkout and account screens live in app. The order validation and signed-in wishlist API lives in app/api/customer/route.ts. Apply future database changes as additional ordered migrations in drizzle.
-- Commissioned product photography should replace the AI styling previews before commercial launch. Clothing prints, measurements and earring scale are illustrative.
+| Directory | Responsibility |
+| --- | --- |
+| [app](app) | Page routes, API endpoints and layout |
+| [src/presentation](src/presentation) | React pages, shared components, session state, styles and 3D templates |
+| [src/application](src/application) | Customer workflows and the repository interface |
+| [src/domain](src/domain) | Catalog, matching, sizes, stock validation, delivery and totals |
+| [src/infrastructure](src/infrastructure) | D1 queries, hosted identity, browser storage and HTTP requests |
+| [public](public) | 3D scripts, model photos, textures, fonts and licenses |
+| [drizzle](drizzle) | Database schema migrations |
+| [tests](tests) | Unit and local integration tests |
 
-## Demo boundary
+## Checks
 
-This is a single-brand shopping preview. The nine sample products have illustrative prices and stock. Guest orders and favourites stay in the browser. Signed-in demo orders and wishlists persist in D1. Your bag and recent history stay on the current device. The preview keeps the latest 100 orders in the customer view.
+```sh
+npm run check
+```
 
-No real payment, fulfillment, stock reservation, shipping quote or return is created. The sample address stays in the checkout component. Before taking real orders, confirm product data and store policies, connect a merchant payment provider with verified payment events, implement shared inventory reservation, and add fulfillment, tracking, returns and customer service workflows.
+This runs TypeScript checks, the unit suite and the production build. With the development server running, run `npm run test:integration` in another terminal. It checks routes, 3D assets, hotspot markup, pricing, stock, wishlists, repeated submissions and cancellation using the local test shopper.
+
+## Development and hosting
+
+- Edit [items.json](src/domain/items.json) for prices, measurements and stock. Clothing stock follows the size order in that file. Edit [catalog.ts](src/domain/catalog.ts) for pairings, search terms and display order.
+- [Architecture](docs/architecture.md) explains the 3D renderer, Quick Add and data flow. [Image notes](docs/assets) describe the catalog and model assets.
+- Local development needs no hosting credentials. The live site is managed separately. Pushing a commit to GitHub does not deploy it.
+- The optional Sites manifest is shown in [.openai/hosting.example.json](.openai/hosting.example.json). Keep the actual `.openai/hosting.json`, local database and credentials outside Git. A hosted deployment needs the D1 binding `DB` and a trusted identity provider. The local sign-in helper is for development only.
