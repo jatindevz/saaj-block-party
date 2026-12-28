@@ -1,7 +1,7 @@
-import Store from './storefront'
-import stage from '../lib/legacy/scene.html?raw'
-import './scene.css'
-export const metadata={title:'Block Party · saaj — Kurtis & earrings'}
-export default function Home(){
- return <Store page="home" stage={stage}/>
+import Store from '../src/presentation/storefront'
+import stage from '../src/presentation/templates/scene.html?raw'
+import '../src/presentation/styles/scene.css'
+export const metadata = { title: 'Block Party · saaj — Kurtis & earrings' }
+export default function Home() {
+  return <Store page="home" stage={stage} />
 }
