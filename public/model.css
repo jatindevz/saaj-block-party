@@ -1,0 +1,98 @@
+[data-view=model] .three-tools,[data-view="3d"] .model-tools{display:none}
+[data-view=model] .topbar,[data-view=model] #display,[data-view=model] #flower{transition:none}
+#modelStage,#photoFrame,#photoAction,#worn,#portrait,.shade,.piercing{position:absolute;inset:0}
+#modelStage{container-type:size;overflow:clip}
+#photoAction{width:100%;height:100%;cursor:zoom-in;outline-offset:-6px;touch-action:pan-y pinch-zoom}
+#photoFrame,#portrait{pointer-events:none}
+#photoFit{position:absolute;left:50%;top:47.6%;transform:translate(-50%,-50%);height:min(85cqh,calc(100cqh - 106px),149cqw);aspect-ratio:2/3}
+#photoFit:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:var(--floor,97%);height:2%;width:46%;border-radius:100%;background:#58250040;filter:blur(6px)}
+#lookPhoto,.face{display:block;width:100%;height:100%;object-fit:contain}
+#lookPhoto{filter:drop-shadow(9px 12px 9px #6c310621)}
+.bigger #photoFrame{transform:scale(1.8);transform-origin:50% 8%}
+.bigger #photoAction,.earshot #photoAction{cursor:zoom-out}
+#portrait{overflow:clip;background:#ff92ac}
+#earFrame{--edge:max(100cqh,100cqw);position:absolute;width:var(--edge);height:var(--edge);left:calc((100cqw - var(--edge)) * var(--x));top:calc((100cqh - var(--edge)) * var(--y))}
+.shade{background:linear-gradient(0deg,rgba(61,4,5,.32),transparent 18%,transparent 88%,rgba(40,9,1,.26))}
+.piercing{filter:drop-shadow(2px 4px 2px #36100152) drop-shadow(7px 16px 8px #41130042)}
+#worn img,.piercing img{position:absolute;display:block;width:auto;max-width:none;transform:translate(-50%,-15%) scaleX(.91)}
+#worn img{height:3.25%;filter:drop-shadow(1px 1px 1px #30150288)}
+.piercing img{height:min(27%,32cqh)}
+#worn .jhumka,.piercing .jhumka{transform:translate(-50%,-16%)}
+#worn .jhumka{height:3.45%}
+.piercing .jhumka{height:min(29%,34cqh)}
+#worn .earring,.piercing .earring{transform:translate(-37%,-11%);clip-path:polygon(0 11%,50% 11%,50% 25%,100% 25%,100% 100%,0 100%)}
+#worn .earring{height:3.9%}
+.piercing .earring{height:min(34%,38cqh)}
+.unselected #modelStage{opacity:.63}
+.instruments{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;justify-content:stretch;bottom:max(19px,2.9svh)}
+.three-tools,.model-tools,.modes{display:flex;align-items:center;gap:9px;pointer-events:auto}
+.modes{border-radius:50px;background:var(--paper);padding:5px;gap:0;grid-column:2}
+.modes button{font-size:clamp(.91rem,1.13vw,1.25rem);font-weight:710;letter-spacing:-.033em;gap:7px;padding:0 clamp(13px,1.35vw,27px);height:clamp(37px,4.8vh,56px);border-radius:50px;white-space:nowrap;transition:background .2s,color .2s}
+.modes .icon{width:1.2em;height:1.2em}
+.modes button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+.modes button:focus-visible{outline-color:var(--blue);outline-offset:6px}
+#share{justify-self:end;margin:0;grid-column:3}
+#rotate{position:static;transform:none;height:45px;width:45px;border:1.6px solid;border-radius:100%;order:0}
+#rotate svg{width:29px;stroke-width:3}
+#rotate span{display:none}
+#restore{white-space:nowrap}
+.earshot #share,.earshot #restore{background:var(--paper);border-color:transparent}
+#display .circle:hover,#display #restore:hover{background:var(--blue);color:var(--paper)}
+@media(min-width:740px){
+ .earshot .topbar .logo{color:var(--paper);text-shadow:0 2px 6px #1b07155e}
+ #fitting[data-view="3d"] #rotate{width:45px}
+}
+@media(min-width:740px) and (max-width:1180px){
+ .instruments{gap:7px}
+ .modes button{padding:0 13px;font-size:14px}
+ .model-tools,.three-tools{gap:6px}
+ .modes .icon{display:none}
+ .circle,#rotate,#fitting[data-view="3d"] #rotate{height:37px;width:37px}
+ .instruments .icon{width:20px;height:20px}
+ #restore{font-size:14px;padding:0 12px}
+}
+@media(min-width:740px) and (max-width:940px){
+ .instruments{left:3vw;right:3vw}
+ .modes button{padding:0 11px;height:34px}
+ .modes{padding:4px}
+ .three-tools,.model-tools{gap:5px}
+ .circle,#rotate,#fitting[data-view="3d"] #rotate{width:35px;height:35px}
+ .instruments .icon{width:19px;height:19px}
+ #photoFit{height:min(83cqh,calc(100cqh - 106px),145cqw)}
+ #random{font-size:14px;padding:0 13px;gap:6px}
+}
+@media(max-width:739px){
+ #display{height:clamp(324px,min(109vw,51svh),540px)}
+ #photoFit{height:min(calc(100cqh - 69px),151cqw);top:43.8%}
+ .bigger #photoFrame{transform-origin:50% 2%}
+ .piercing .earring{height:min(34%,31cqh)}
+ .piercing .jhumka{height:min(29%,31cqh)}
+ #random{top:9px;bottom:auto;right:var(--side);left:auto;transform:none}
+ .instruments{inset:auto 4.5vw 12px;gap:7px}
+ .modes{padding:4px}
+ .modes button{font-size:14px;height:33px;padding:0 12px}
+ .modes .icon{display:none}
+ #rotate,.circle{width:34px;height:34px}
+ .model-tools,.three-tools{gap:5px}
+ #rotate svg{width:25px}
+ #restore{font-size:14px;padding:0 10px;height:35px}
+ #display #flower{top:44%;width:112%}
+}
+@media(max-width:385px){
+ .instruments{inset:auto 3vw 11px;gap:5px}
+ .modes button{padding:0 9px}
+ #rotate,.circle{width:32px;height:32px}
+ .model-tools,.three-tools{gap:4px}
+}
+@media(max-width:354px){
+ .modes button{padding:0 7px;font-size:13px}
+ .heading h1{font-size:12vw}
+ .instruments{gap:4px}
+ .modes{padding:3px}
+ #restore{padding:0 8px}
+}
+@media(max-width:739px) and (min-height:630px){
+ :root{--preview-height:clamp(310px,min(109vw,49svh),540px);scroll-padding-top:calc(var(--preview-height) + 12px)}
+ #display{height:var(--preview-height);position:sticky;top:0;z-index:3}
+ #chooseSize{scroll-margin-top:0}
+}

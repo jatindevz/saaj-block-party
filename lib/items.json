@@ -1,0 +1,106 @@
+{
+  "kurtis": [
+    "kurti",
+    "flare",
+    "sorbet",
+    "palm",
+    "midnight",
+    "saffron" ],
+  "pairs": [
+    "earring",
+    "jhumka",
+    "orbit" ],
+  "products": {
+    "kurti": {
+      "name": "In Bloom Kurti",
+      "price": 1890,
+      "detail": "Straight cut · Cobalt floral print",
+      "shade": "#ffbe12",
+      "tile": "#ffdc7a",
+      "stock": [ 3, 5, 6, 8, 3, 2 ],
+      "fit": [ 36, 38, 40, 42, 44, 46 ],
+      "length": 36
+    },
+    "flare": {
+      "name": "Full Swing Kurti",
+      "price": 2390,
+      "detail": "Flared Anarkali · Puff sleeves",
+      "shade": "#ffabc5",
+      "tile": "#ffc5d6",
+      "stock": [ 2, 3, 4, 5, 3, 0 ],
+      "fit": [ 34, 36, 38, 40, 42, 44 ],
+      "length": 47
+    },
+    "sorbet": {
+      "name": "Pink Sorbet Kurti",
+      "price": 1690,
+      "detail": "Wrap peplum · Bell sleeves",
+      "shade": "#ffb652",
+      "tile": "#ffd5a0",
+      "stock": [ 3, 5, 4, 5, 2, 1 ],
+      "fit": [ 35, 37, 39, 41, 43, 45 ],
+      "length": 27
+    },
+    "palm": {
+      "name": "Palm Club Kurti",
+      "price": 2190,
+      "detail": "Sleeveless A-line · Palm print",
+      "shade": "#c8baff",
+      "tile": "#d8d2ff",
+      "stock": [ 0, 4, 3, 3, 5, 2 ],
+      "fit": [ 36, 38, 40, 42, 44, 46 ],
+      "length": 45
+    },
+    "midnight": {
+      "name": "After Hours Kurti",
+      "price": 2590,
+      "detail": "Straight cut · Gold embroidery",
+      "shade": "#ff96a3",
+      "tile": "#ffbbbd",
+      "stock": [ 2, 1, 5, 4, 0, 1 ],
+      "fit": [ 35, 37, 39, 41, 43, 45 ],
+      "length": 42
+    },
+    "saffron": {
+      "name": "Mango Rush Kurti",
+      "price": 2090,
+      "detail": "Tiered skirt · Paisley print",
+      "shade": "#97cafe",
+      "tile": "#afd9ff",
+      "stock": [ 3, 6, 3, 1, 3, 2 ],
+      "fit": [ 34, 36, 38, 40, 42, 44 ],
+      "length": 39
+    },
+    "earring": {
+      "name": "Petal Drops",
+      "price": 690,
+      "detail": "Hammered silver-tone flowers",
+      "shade": "#ffb0ce",
+      "tile": "#ffc0d5",
+      "stock": 10
+    },
+    "jhumka": {
+      "name": "Ruby Jhumkas",
+      "price": 890,
+      "detail": "Gold-tone bells · Pearl fringe",
+      "shade": "#a3dfd1",
+      "tile": "#bde9dc",
+      "stock": 7
+    },
+    "orbit": {
+      "name": "Blue Orbit Hoops",
+      "price": 790,
+      "detail": "Cobalt enamel · Teal studs",
+      "shade": "#ffc338",
+      "tile": "#ffe297",
+      "stock": 3
+    }
+  },
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL" ]
+}
