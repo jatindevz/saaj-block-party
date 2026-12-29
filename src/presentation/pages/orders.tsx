@@ -3,7 +3,7 @@ import { ChevronRight, CircleCheck } from 'lucide-react'
 import { money } from '../../domain/catalog'
 import { useShop } from '../state/session'
 import { Modal, Thumb, Breadcrumb, Empty } from '../components/ui'
-import { signin } from '../../infrastructure/browser/customer-api'
+import { accountSite, signin } from '../../infrastructure/browser/customer-api'
 import { Title, Summary, Lines } from '../components/order-summary'
 
 function orderRef(id: string) {
@@ -33,7 +33,7 @@ export function Orders({ id }: { id: string }) {
           <p>
             Guest orders only appear in this browser.{' '}
             <a href={signin('/orders')} target="_top" className="under">
-              Sign in
+              {accountSite ? 'Sign in on Saaj’s account site' : 'Sign in'}
             </a>{' '}
             for your account orders.
           </p>

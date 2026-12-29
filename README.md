@@ -1,12 +1,20 @@
 # Saaj · Block Party
 
-[Open the 3D storefront](https://saaj-block-party.shivam-3127.chatgpt.site/) · [Shop the Look](https://saaj-block-party.shivam-3127.chatgpt.site/shop-the-look) · [Architecture](docs/architecture.md)
+[Open the 3D storefront](https://saaj-block-party.vercel.app/) · [Shop the Look](https://saaj-block-party.vercel.app/shop-the-look) · [Account site](https://saaj-block-party.shivam-3127.chatgpt.site/account) · [Architecture](docs/architecture.md)
 
 Saaj is an interactive storefront for kurtis and earrings. Drag a piece to turn it, scroll between scenes, or select a **+** to see the price and add it to the bag. The same catalog powers the 3D experience, product listings and checkout.
 
 **Demo store.** The nine products use sample prices, sizes and stock. Styling photos are AI-generated. Checkout creates a demo order without collecting payment or arranging delivery.
 
-## Run locally
+## Vercel
+
+The GitHub integration builds the production storefront on pushes to `main`. Vercel runs `npm run build:vercel` with Next.js. The collection, Shop the Look, bag, guest wishlist and guest checkout run on Vercel. The server checks stock and prices before issuing a demo receipt. Guest data stays in the current browser on the current domain.
+
+Saaj’s existing account site handles ChatGPT sign-in and synced data. When you choose to sign in at checkout, only item identifiers, sizes and quantities travel with the link. Review the selection on the account site before confirming. The two domains have separate shopping bags. The Vercel deployment has no D1 credentials and does not use incoming headers as a shopper identity.
+
+To test the Vercel build with Node.js 24, run `npm ci`, then `npm run build:vercel`, then `npx next start -p 5118 -H 127.0.0.1`. In a second terminal run `npm run test:integration -- --vercel`.
+
+## Run the original account site locally
 
 Use Node.js 24 and npm. The project uses React, TypeScript, Vinext, Three.js and a Cloudflare Worker with D1.
 

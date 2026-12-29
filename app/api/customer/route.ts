@@ -1,6 +1,4 @@
-import { env } from 'cloudflare:workers'
-import { getChatGPTUser } from '../../../src/infrastructure/auth/chatgpt'
-import { d1Customers } from '../../../src/infrastructure/d1/customer-repository'
+import { customerSession } from '../../../src/infrastructure/auth/customer-session'
 import { getCustomer, applyCustomerAction } from '../../../src/application/customer'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +8,8 @@ function send(data: unknown, status = 200) {
 }
 
 export async function GET() {
-  return send(await getCustomer(d1Customers(env.DB), await getChatGPTUser()))
+  const { repo, user } = await customerSession()
+  return send(await getCustomer(repo, user))
 }
 
 const status = { invalid: 400, signin: 401, conflict: 409 }
@@ -29,6 +28,7 @@ export async function POST(req: Request) {
   } catch {
     return send({ error: 'Invalid data' }, 400)
   }
-  const result = await applyCustomerAction(d1Customers(env.DB), await getChatGPTUser(), data)
+  const { repo, user } = await customerSession()
+  const result = await applyCustomerAction(repo, user, data)
   return 'error' in result ? send({ error: result.error }, status[result.reason]) : send(result)
 }

@@ -1,5 +1,6 @@
 import { strict as assert } from 'node:assert'
-const url = 'http://127.0.0.1:5173'
+const vercel = process.argv.includes('--vercel')
+const url = vercel ? 'http://127.0.0.1:5118' : 'http://127.0.0.1:5173'
 for (const path of [
   '/',
   '/shop',
@@ -69,19 +70,25 @@ await post({ ...order, total: 1 }, 409)
 await post({ ...order, items: [{ id: 'kurti', n: 100, size: 'XS' }] }, 409)
 await post({ ...order, items: [...order.items, ...order.items] }, 409)
 await post({ action: 'wish', id: 'palm', save: true }, 401)
-const sign = await fetch(url + '/signin-with-chatgpt?return_to=/account', { redirect: 'manual' })
-const cookie = sign.headers.get('set-cookie')?.split(';')[0]
-assert.ok(cookie)
-const user = await get(cookie)
-assert.ok(user?.name)
-await post({ action: 'wish', id: 'palm', save: true }, 200, cookie)
-assert((await get(cookie)).saved.includes('palm'))
-await post({ action: 'wish', id: 'palm', save: false }, 200, cookie)
-for (let i = 0; i < 2; i++) await post({ ...order, signedIn: true }, 200, cookie)
-assert.equal((await get(cookie)).orders.filter((o) => o.id === order.key).length, 1)
-await post({ action: 'cancel', id: order.key }, 200, cookie)
-assert((await get(cookie)).orders.find((o) => o.id === order.key).cancelled)
-assert.equal(await get(), null)
-console.log(
-  'Passed guest and local signed-in checkout, wishlists, stock, server pricing, repeat submit and cancellation checks',
-)
+if (vercel) {
+  await post({ ...order, signedIn: true }, 409)
+  assert.equal(await get(), null)
+  console.log('Vercel storefront and guest checkout checks passed.')
+} else {
+  const sign = await fetch(url + '/signin-with-chatgpt?return_to=/account', { redirect: 'manual' })
+  const cookie = sign.headers.get('set-cookie')?.split(';')[0]
+  assert.ok(cookie)
+  const user = await get(cookie)
+  assert.ok(user?.name)
+  await post({ action: 'wish', id: 'palm', save: true }, 200, cookie)
+  assert((await get(cookie)).saved.includes('palm'))
+  await post({ action: 'wish', id: 'palm', save: false }, 200, cookie)
+  for (let i = 0; i < 2; i++) await post({ ...order, signedIn: true }, 200, cookie)
+  assert.equal((await get(cookie)).orders.filter((o) => o.id === order.key).length, 1)
+  await post({ action: 'cancel', id: order.key }, 200, cookie)
+  assert((await get(cookie)).orders.find((o) => o.id === order.key).cancelled)
+  assert.equal(await get(), null)
+  console.log(
+    'Passed guest and local signed-in checkout, wishlists, stock, server pricing, repeat submit and cancellation checks',
+  )
+}

@@ -16,4 +16,6 @@ export async function post(payload: object) {
   if (!res.ok || !value) throw Error(value?.error || 'We could not save your changes. Try again.')
   return value
 }
-export const signin = (path: string) => '/signin-with-chatgpt?return_to=' + encodeURIComponent(path)
+export const accountSite = process.env.NEXT_PUBLIC_SAAJ_ACCOUNTS || ''
+export const signin = (path: string) =>
+  accountSite + '/signin-with-chatgpt?return_to=' + encodeURIComponent(path)

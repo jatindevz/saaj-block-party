@@ -4,7 +4,8 @@ import { money } from '../../domain/catalog'
 import { useShop } from '../state/session'
 import { Empty } from '../components/ui'
 import { totals, validRows } from '../../domain/orders'
-import { post, signin } from '../../infrastructure/browser/customer-api'
+import { packSelection, unpackSelection } from '../../application/selection'
+import { accountSite, post, signin } from '../../infrastructure/browser/customer-api'
 import { Title, Summary, Lines } from '../components/order-summary'
 
 const example = {
@@ -18,7 +19,9 @@ export function Checkout({ query }: { query: URLSearchParams }) {
   const { bag, ready, name, record, save, issue } = useShop()
   const direct = query.get('buy'),
     size = query.get('size') || ''
-  const rows = direct ? [{ id: direct, size, n: 1 }] : bag
+  const selection = query.get('selection')
+  const rows =
+    selection !== null ? unpackSelection(selection) : direct ? [{ id: direct, size, n: 1 }] : bag
   const [address, setAddress] = useState(example),
     [delivery, setDelivery] = useState('standard')
   const [review, setReview] = useState(false),
@@ -50,7 +53,7 @@ export function Checkout({ query }: { query: URLSearchParams }) {
         signedIn: !!name,
       })
       record(order)
-      if (!direct) save([])
+      if (!direct && selection === null) save([])
       location.replace('/orders/' + order.id + '?placed=1')
     } catch (e) {
       setPending(false)
@@ -152,8 +155,14 @@ export function Checkout({ query }: { query: URLSearchParams }) {
           {!name && !review && (
             <p>
               Checking out as a guest.{' '}
-              <a className="under" target="_top" href={signin('/checkout?' + query)}>
-                Sign in
+              <a
+                className="under"
+                target="_top"
+                href={signin(
+                  accountSite ? '/checkout?selection=' + packSelection(rows) : '/checkout?' + query,
+                )}
+              >
+                {accountSite ? 'Continue with these items on Saaj’s account site' : 'Sign in'}
               </a>{' '}
               to keep orders across devices.
             </p>

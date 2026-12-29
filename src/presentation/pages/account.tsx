@@ -1,7 +1,7 @@
 import { Heart, ChevronRight, ShoppingBag, Truck, Package, UserRound } from 'lucide-react'
 import { useShop } from '../state/session'
 import { CardRow } from '../components/product-cards'
-import { signin } from '../../infrastructure/browser/customer-api'
+import { accountSite, signin } from '../../infrastructure/browser/customer-api'
 import { Title } from '../components/order-summary'
 
 export function Account() {
@@ -22,7 +22,9 @@ export function Account() {
                   ? 'Account unavailable. Refresh to try again.'
                   : name
                     ? 'Your wishlist and demo orders follow your account.'
-                    : 'Your guest wishlist and orders stay in this browser. Sign in for a separate, synced profile.'}
+                    : accountSite
+                      ? 'Guest items stay in this browser. Sign in on Saaj’s account site to open your synced wishlist and orders.'
+                      : 'Your guest wishlist and orders stay in this browser. Sign in for a separate, synced profile.'}
               </p>
             </div>
             <a
