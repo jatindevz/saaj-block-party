@@ -1,4 +1,4 @@
-
+import {motionPaused,rememberMotion} from './motion.js'
 import {shoppingPoints} from './hotspots.js'
 const stage=document.querySelector('#stage'), journey=document.querySelector('#journey')
 const points=shoppingPoints(stage)
@@ -10,7 +10,6 @@ cart.onclick=()=>{
  if(cart.dataset.shop==='earring')options.set('only','earrings')
  location.assign('/shop-the-look?'+options)
 }
-const prefers=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=n=>Math.min(1,Math.max(0,n)),mix=(a,b,t)=>a+(b-a)*t
 const smooth=(x,a=0,b=1)=>{let n=clamp((x-a)/(b-a));return n*n*(3-2*n)}
 const gold=[255,188,6],blue=[8,17,175],pink=[255,177,202], milk=[255,245,219]
@@ -20,11 +19,7 @@ let mx=0,my=0,targetX=0,targetY=0
 const spinner=document.querySelector('#spin'), petals=document.querySelector('#bloom')
 let spin=0,goal=0,grab=null,inertia=0
 const motion=document.querySelector('#motion')
-let paused=prefers.matches
-try{
- const choice=new URLSearchParams(location.search).get('motion')||localStorage.getItem('saaj:motion')
- if(['on','off'].includes(choice))paused=choice==='off'
-}catch{}
+let paused=motionPaused()
 function syncMotion(){
  const label=paused?'Play motion':'Pause motion'
  motion.setAttribute('aria-label',label)
@@ -34,7 +29,7 @@ function syncMotion(){
 }
 function setMotion(play){
  paused=!play
- try{localStorage.setItem('saaj:motion',paused?'off':'on')}catch{}
+ rememberMotion(paused)
  if(!play){spin=goal=0;drawTime=0;targetX=targetY=0}
  syncMotion()
 }
@@ -110,7 +105,6 @@ function go(i){
 parts.forEach((btn,i)=>btn.onclick=()=>go(i))
 advance.onclick=()=>go(screen+1)
 new IntersectionObserver(([v])=>{active=v.isIntersecting;dirty=true}).observe(stage)
-prefers.addEventListener('change',()=>{paused=prefers.matches;syncMotion()})
 measure();document.fonts.ready.then(measure)
 function textState(q){
  const ix=Math.round(q)

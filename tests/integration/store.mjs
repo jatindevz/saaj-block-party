@@ -28,6 +28,7 @@ for (const path of [
 }
 for (const file of [
   'main.js',
+  'motion.js',
   'hotspots.js',
   'studio.js',
   'assets/three.js',

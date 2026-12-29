@@ -17,7 +17,7 @@ const Scene = memo(function Scene({ stage, open }: { stage: string; open: (id: s
     if (document.querySelector('script[data-campaign]')) return
     const script = document.createElement('script')
     script.type = 'module'
-    script.src = '/main.js?v=hotspots'
+    script.src = '/main.js?v=motion-on'
     script.dataset.campaign = 'true'
     document.body.appendChild(script)
   }, [])

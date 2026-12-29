@@ -1,9 +1,9 @@
+import {motionPaused,rememberMotion} from './motion.js'
 import {products,picture} from './catalog.js'
 const $=id=>document.getElementById(id)
 const {sin,cos,PI,min,max,abs}=Math,tau=PI*2
 const mix=(a,b,x)=>a+(b-a)*x
 const mobile=matchMedia('(max-width:739px)')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const lamp=new Map()
 function photo(id){
  if(!lamp.has(id)){
@@ -67,19 +67,16 @@ async function build(canvas){
 export function viewer(onDetail){
  const area=$('viewport'),page=$('fitting'),display=$('display'),canvas=$('viewer')
  const still=[...$('still').children],moving=$('moving'),zoom=$('zoom'),spin=$('rotate')
- let w,h,engine,items=[],last=0,t=0,focus=0,close=false,paused=reduced.matches,zoomed=false,zoomValue=1
+ let w,h,engine,items=[],last=0,t=0,focus=0,close=false,paused=motionPaused(),zoomed=false,zoomValue=1
  let cx=0,cy=0,px=0,py=0,active=true,dirty=true,drag=null,spinAngle=0,goal=0,seq=0
  let step=.016,average=.016,selected=[],pos=[],bloom=18
  let budget=1240,slowFrames=0
- try{
-  const opt=new URLSearchParams(location.search).get('motion')||localStorage.getItem('saaj:motion')
-  if(opt==='on'||opt==='off')paused=opt==='off'
- }catch{}
  function icon(el,id,title){
   el.querySelector('use').setAttribute('href','#'+id)
   el.title=title;el.setAttribute('aria-label',title)
  }
  function motion(){
+  document.documentElement.classList.toggle('motion-on',!paused)
   icon(moving,paused?'playIcon':'pauseIcon',paused?'Play motion':'Pause motion')
   dirty=true
  }
@@ -88,9 +85,8 @@ export function viewer(onDetail){
   paused=!paused
   if(paused){goal=spinAngle;px=py=cx=cy=0;items.forEach(o=>o.start=-100)}
   motion()
-  try{localStorage.setItem('saaj:motion',paused?'off':'on')}catch{}
+  rememberMotion(paused)
  }
- reduced.addEventListener('change',()=>{paused=reduced.matches;motion()})
  function magnify(on){
   zoomed=on;dirty=true
   icon(zoom,on?'cross':'lens',on?'Zoom out':'Zoom in')

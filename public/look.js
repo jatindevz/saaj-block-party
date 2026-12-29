@@ -1,6 +1,6 @@
 import {products,kurtis,pairs,sizes,money,picture} from './catalog.js'
 import {addToBag,remaining} from './shop.js'
-import {viewer} from './turntable.js'
+import {viewer} from './turntable.js?v=motion-on'
 import {modelViewer} from './model.js'
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
